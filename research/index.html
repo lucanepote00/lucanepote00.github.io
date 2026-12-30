@@ -69,18 +69,27 @@
     <article class="research-area">
       <span class="research-area__tag">EURECOM ELLIS Unit · ProbAI Lab</span>
       <h2>Trajectory Inference</h2>
-      <p>
-        Many biological and physical systems—such as cellular differentiation measured through single-cell snapshot
-        experiments—evolve continuously over time, while observations only reveal population marginals at discrete
-        time points. Reconstructing continuous-time dynamics with generative models (flow matching, diffusion models,
-        and Schrödinger bridges) requires principled tools both to infer trajectories and to compare path-space
-        distributions rigorously.
-      </p>
-      <ul>
-        <li>Developing data-driven estimators of relative entropy (KL divergence) between probability laws defined on infinite-dimensional function spaces.</li>
-        <li>Combining Cameron–Martin conditions with functional flow matching to evaluate trajectory inference methods coherently, especially under sparse or missing temporal snapshots.</li>
-        <li>Advancing generative modeling methods tailored to biological trajectory inference and AI for science.</li>
-      </ul>
+      <div class="research-layout">
+        <div class="research-layout__text">
+          <p>
+            Many biological and physical systems—such as cellular differentiation measured through single-cell snapshot
+            experiments—evolve continuously over time, while observations only reveal population marginals at discrete
+            time points. Reconstructing continuous-time dynamics with generative models (flow matching, diffusion models,
+            and Schrödinger bridges) requires principled tools both to infer trajectories and to compare path-space
+            distributions rigorously.
+          </p>
+          <ul>
+            <li>Developing data-driven estimators of relative entropy (KL divergence) between probability laws defined on infinite-dimensional function spaces.</li>
+            <li>Combining Cameron–Martin conditions with functional flow matching to evaluate trajectory inference methods coherently, especially under sparse or missing temporal snapshots.</li>
+            <li>Advancing generative modeling methods tailored to biological trajectory inference and AI for science.</li>
+          </ul>
+        </div>
+
+        <figure class="research-figure">
+          <img src="../assets/img/trajectory_inference.gif" alt="Animated 4-petal branching stochastic system evolving across discrete temporal snapshots">
+          <figcaption>Continuous-time trajectories reconstructed across discrete temporal snapshots (<em>t</em><sub>0</sub> &rarr; <em>t</em><sub>3</sub>).</figcaption>
+        </figure>
+      </div>
       <div class="research-area__papers">
         <p class="research-area__papers-label">Selected Work</p>
         <div class="mini-pub">
