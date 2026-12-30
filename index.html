@@ -4,963 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Luca Nepote | PhD Researcher in Machine Learning</title>
+  <title>Luca Nepote — PhD Researcher in Machine Learning</title>
   <meta name="author" content="Luca Nepote">
-  <meta name="description" content="PhD researcher in Machine Learning at Sorbonne Université and Eurecom ELLIS Unit (ProbAI Lab). Generative models and trajectory inference for AI for science.">
+  <meta name="description" content="PhD researcher in Machine Learning at Sorbonne Université and EURECOM ELLIS Unit (ProbAI Lab). Generative models and trajectory inference for AI for science.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Slab:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
   <script>
     (function () {
       var saved = localStorage.getItem('theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = saved || (prefersDark ? 'dark' : 'light');
-      if (theme === 'dark') {
+      if ((saved || (prefersDark ? 'dark' : 'light')) === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
-  <style>
-    :root {
-      --global-bg-color: #ffffff;
-      --global-code-bg-color: rgba(104, 9, 181, 0.05);
-      --global-text-color: #000000;
-      --global-text-color-light: #6b6b6b;
-      --global-theme-color: #6809b5;
-      --global-hover-color: #6809b5;
-      --global-hover-text-color: #ffffff;
-      --global-divider-color: rgba(0, 0, 0, 0.1);
-      --global-card-bg-color: #f6f8fa;
-      --global-card-border-color: #e1e4e8;
-      --global-danger-block: #cc0000;
-      --badge-red: #e74c3c;
-      --timeline-line: rgba(104, 9, 181, 0.18);
-      --nav-height: 56px;
-    }
-
-    html[data-theme="dark"] {
-      --global-bg-color: #1c1c1d;
-      --global-code-bg-color: #2c3237;
-      --global-text-color: #e8e8e8;
-      --global-text-color-light: #a8a8b3;
-      --global-theme-color: #2698ba;
-      --global-hover-color: #2698ba;
-      --global-hover-text-color: #ffffff;
-      --global-divider-color: #424246;
-      --global-card-bg-color: #212529;
-      --global-card-border-color: #424246;
-      --global-danger-block: #ff6b6b;
-      --badge-red: #e74c3c;
-      --timeline-line: rgba(38, 152, 186, 0.35);
-    }
-
-    html.transition,
-    html.transition *,
-    html.transition *::before,
-    html.transition *::after {
-      transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease !important;
-      transition-delay: 0s !important;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      padding-top: var(--nav-height);
-      background-color: var(--global-bg-color);
-      color: var(--global-text-color);
-      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      color: var(--global-text-color);
-      scroll-margin-top: 72px;
-      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    a {
-      color: var(--global-theme-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--global-hover-color);
-      text-decoration: underline;
-    }
-
-    a strong, a em, a b, a i {
-      color: inherit;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ---------- NAVBAR ---------- */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      height: var(--nav-height);
-      background-color: var(--global-bg-color);
-      opacity: 0.96;
-      border-bottom: 1px solid var(--global-divider-color);
-      display: flex;
-      align-items: center;
-    }
-
-    .navbar .container {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .navbar-brand {
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--global-text-color);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, color 0.15s ease;
-    }
-
-    .navbar-brand.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .navbar-brand:hover {
-      color: var(--global-hover-color);
-      text-decoration: none;
-    }
-
-    .navbar-brand strong {
-      font-weight: 700;
-    }
-
-    .navbar-right {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: auto;
-    }
-
-    .navbar-nav {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 2px;
-    }
-
-    .nav-link {
-      display: block;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--global-text-color);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--global-hover-color);
-      text-decoration: none;
-    }
-
-    .nav-item.active .nav-link {
-      color: var(--global-theme-color);
-      font-weight: 600;
-    }
-
-    #light-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin-left: 6px;
-      padding: 0;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--global-text-color);
-      cursor: pointer;
-      transition: color 0.15s ease;
-    }
-
-    #light-toggle:hover {
-      color: var(--global-hover-color);
-    }
-
-    #light-toggle svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
-    html[data-theme="dark"] .icon-sun { display: block; }
-    html[data-theme="dark"] .icon-moon { display: none; }
-
-    .navbar-toggler {
-      display: none;
-      background: transparent;
-      border: 0;
-      padding: 6px;
-      cursor: pointer;
-      margin-left: auto;
-    }
-
-    .navbar-toggler .icon-bar {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background-color: var(--global-text-color);
-      border-radius: 1px;
-      margin-bottom: 4px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .navbar-toggler .icon-bar:last-child {
-      margin-bottom: 0;
-    }
-
-    .navbar-toggler.open .top-bar {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .navbar-toggler.open .middle-bar {
-      opacity: 0;
-    }
-
-    .navbar-toggler.open .bottom-bar {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    /* ---------- READING PROGRESS BAR ---------- */
-    progress#progress {
-      position: fixed;
-      left: 0;
-      top: var(--nav-height);
-      z-index: 99;
-      width: 100%;
-      height: 2px;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      border: 0;
-      background-color: transparent;
-      color: var(--global-theme-color);
-      pointer-events: none;
-    }
-
-    progress#progress::-webkit-progress-bar {
-      background-color: transparent;
-    }
-
-    progress#progress::-webkit-progress-value {
-      background-color: var(--global-theme-color);
-    }
-
-    progress#progress::-moz-progress-bar {
-      background-color: var(--global-theme-color);
-    }
-
-    /* ---------- MAIN CONTENT ---------- */
-    main.container {
-      margin-top: 2.75rem;
-      margin-bottom: 3rem;
-    }
-
-    .post-header {
-      margin-bottom: 1.5rem;
-    }
-
-    h1.post-title {
-      font-size: 2.5rem;
-      font-weight: 300;
-      line-height: 1.2;
-      margin: 0 0 0.45rem;
-      letter-spacing: -0.015em;
-    }
-
-    h1.post-title .font-weight-bold {
-      font-weight: 700;
-    }
-
-    .post-header .desc {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: var(--global-text-color);
-    }
-
-    .post-header .desc a {
-      color: var(--global-theme-color);
-    }
-
-    /* ---------- PROFILE & BIO ---------- */
-    .bio-section::after {
-      content: "";
-      display: block;
-      clear: both;
-    }
-
-    .profile {
-      float: right;
-      width: 28.9%;
-      margin-left: 1.82rem;
-      margin-bottom: 1rem;
-    }
-
-    .profile figure {
-      margin: 0;
-    }
-
-    .profile img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 0.35rem;
-      box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
-    }
-
-    .profile .more-info {
-      margin-top: 0.6rem;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: var(--global-text-color);
-    }
-
-    .profile .more-info p {
-      margin: 0;
-    }
-
-    .bio-text p {
-      margin: 0 0 1rem;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    .bio-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ---------- CONTACT BOX ---------- */
-    .contact-box {
-      clear: both;
-      background-color: var(--global-card-bg-color);
-      border: 1px solid var(--global-card-border-color);
-      border-radius: 10px;
-      padding: 0.85rem 1.5rem;
-      margin-top: 1.5rem;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .contact-box p {
-      margin: 0 0 0.4rem;
-      text-align: center !important;
-      font-size: 0.96rem;
-    }
-
-    .contact-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .contact-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem 0.65rem;
-    }
-
-    .contact-sep {
-      color: var(--global-text-color-light);
-      user-select: none;
-    }
-
-    /* ---------- SECTION HEADINGS ---------- */
-    section.content-section {
-      margin-top: 2.4rem;
-    }
-
-    section.content-section h2 {
-      font-size: 1.65rem;
-      font-weight: 400;
-      margin: 0 0 1.15rem;
-      letter-spacing: -0.01em;
-    }
-
-    /* ---------- NEWS TABLE ---------- */
-    .news-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .news-table tr {
-      vertical-align: top;
-    }
-
-    .news-table th {
-      width: 19%;
-      min-width: 105px;
-      padding: 0.4rem 0.9rem 0.4rem 0;
-      text-align: left;
-      font-weight: 700;
-      font-size: 0.96rem;
-      white-space: nowrap;
-      color: var(--global-text-color);
-    }
-
-    .news-table td {
-      padding: 0.4rem 0;
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: var(--global-text-color);
-    }
-
-    /* ---------- PUBLICATIONS ---------- */
-    .publications ol.bibliography {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .publications ol.bibliography li {
-      margin-bottom: 1.5rem;
-    }
-
-    .publications ol.bibliography li:last-child {
-      margin-bottom: 0;
-    }
-
-    .pub-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-    }
-
-    .pub-abbr {
-      flex: 0 0 7.5rem;
-      max-width: 7.5rem;
-    }
-
-    .badge-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      align-items: stretch;
-    }
-
-    .badge-stack .badge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 6px;
-      background-color: var(--global-theme-color);
-      color: #ffffff;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-      line-height: 1.25;
-      width: 100%;
-    }
-
-    .badge-stack .badge.red {
-      background-color: var(--badge-red);
-      color: #ffffff;
-    }
-
-    .pub-body {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .pub-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      line-height: 1.4;
-      margin-bottom: 0.25rem;
-      color: var(--global-text-color);
-    }
-
-    .pub-authors {
-      font-size: 0.95rem;
-      line-height: 1.45;
-      margin-bottom: 0.2rem;
-      color: var(--global-text-color);
-    }
-
-    .pub-authors em.me {
-      font-style: normal;
-      border-bottom: 1px solid var(--global-text-color);
-    }
-
-    .pub-authors .eq-note {
-      font-size: 0.84rem;
-      color: var(--global-text-color-light);
-      margin-left: 0.35rem;
-    }
-
-    .pub-periodical {
-      font-size: 0.94rem;
-      line-height: 1.45;
-      margin-bottom: 0.15rem;
-    }
-
-    .pub-periodical .journal {
-      color: var(--global-theme-color);
-      font-style: italic;
-    }
-
-    .pub-award {
-      font-size: 0.92rem;
-      font-style: italic;
-      color: var(--global-danger-block);
-      margin-bottom: 0.3rem;
-    }
-
-    .pub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.5rem;
-    }
-
-    .btn-outline {
-      display: inline-block;
-      padding: 0.22rem 0.85rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--global-text-color);
-      background: transparent;
-      border: 1px solid var(--global-text-color);
-      border-radius: 3px;
-      cursor: pointer;
-      text-decoration: none;
-      line-height: 1.45;
-      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-outline:hover,
-    .btn-outline:focus-visible {
-      color: var(--global-theme-color);
-      border-color: var(--global-theme-color);
-      text-decoration: none;
-      outline: none;
-    }
-
-    .btn-outline[aria-expanded="true"] {
-      color: var(--global-theme-color);
-      border-color: var(--global-theme-color);
-    }
-
-    .bibtex-panel {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.25s ease, margin-top 0.25s ease;
-    }
-
-    .bibtex-panel.open {
-      max-height: 360px;
-      margin-top: 0.75rem;
-    }
-
-    .bibtex-wrapper {
-      position: relative;
-    }
-
-    .bibtex-wrapper pre {
-      margin: 0;
-      padding: 0.85rem 1rem;
-      border-radius: 6px;
-      background-color: var(--global-code-bg-color);
-      border: 1px solid var(--global-divider-color);
-      color: var(--global-text-color);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      overflow-x: auto;
-      white-space: pre;
-    }
-
-    .copy-btn {
-      position: absolute;
-      top: 0.45rem;
-      right: 0.45rem;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.72rem;
-      font-family: "Roboto", sans-serif;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 4px;
-      background-color: var(--global-bg-color);
-      color: var(--global-text-color);
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      color: var(--global-theme-color);
-      border-color: var(--global-theme-color);
-    }
-
-    /* ---------- TIMELINE (EXPERIENCE & EDUCATION) ---------- */
-    .timeline {
-      margin-top: 0.5rem;
-    }
-
-    .timeline-item {
-      display: flex;
-      gap: 0.85rem;
-      align-items: stretch;
-    }
-
-    .timeline-date {
-      flex: 0 0 9.75rem;
-      padding-top: 0.85rem;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--global-text-color-light);
-      white-space: nowrap;
-    }
-
-    .timeline-body {
-      position: relative;
-      flex: 1 1 auto;
-      min-width: 0;
-      padding: 0.75rem 0 1.05rem 1.25rem;
-      border-left: 1px solid var(--timeline-line);
-    }
-
-    .timeline-item:last-child .timeline-body {
-      padding-bottom: 0.35rem;
-    }
-
-    .timeline-body::before {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      left: -4px;
-      top: 1.22rem;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--timeline-line);
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .timeline-item:hover .timeline-body::before,
-    .timeline-item:focus-within .timeline-body::before {
-      background-color: var(--global-theme-color);
-      transform: scale(1.6);
-    }
-
-    .timeline-title {
-      display: block;
-      font-weight: 600;
-      font-size: 1.02rem;
-      line-height: 1.4;
-      color: var(--global-text-color);
-    }
-
-    .timeline-org {
-      font-size: 0.9rem;
-      color: var(--global-text-color-light);
-      margin-top: 0.15rem;
-      line-height: 1.45;
-    }
-
-    .timeline-org a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px dotted var(--global-text-color-light);
-    }
-
-    .timeline-org a:hover {
-      color: var(--global-theme-color);
-      border-bottom-color: var(--global-theme-color);
-      text-decoration: none;
-    }
-
-    .timeline-bullets {
-      margin: 0.45rem 0 0;
-      padding-left: 1.15rem;
-      font-size: 0.94rem;
-      line-height: 1.55;
-    }
-
-    .timeline-bullets li {
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-bullets li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ---------- INFO CARDS (SKILLS, CERTIFICATIONS & SCHOLARSHIPS) ---------- */
-    .info-card {
-      background-color: var(--global-card-bg-color);
-      border: 1px solid var(--global-card-border-color);
-      border-radius: 10px;
-      padding: 1.15rem 1.5rem;
-    }
-
-    .skill-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 0.5rem 1.25rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--global-divider-color);
-      align-items: baseline;
-    }
-
-    .skill-row:first-child {
-      padding-top: 0;
-    }
-
-    .skill-row:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .skill-cat {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--global-theme-color);
-    }
-
-    .skill-items {
-      font-size: 0.95rem;
-      color: var(--global-text-color);
-    }
-
-    .two-col-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-    }
-
-    .info-card h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--global-text-color);
-    }
-
-    .compact-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .compact-list li {
-      padding: 0.42rem 0;
-      border-bottom: 1px solid var(--global-divider-color);
-    }
-
-    .compact-list li:first-child {
-      padding-top: 0;
-    }
-
-    .compact-list li:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .compact-list .meta {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--global-text-color-light);
-      font-style: italic;
-    }
-
-    /* ---------- FOOTER ---------- */
-    footer.sticky-bottom {
-      border-top: 1px solid var(--global-divider-color);
-      padding: 2rem 0;
-      margin-top: 3.5rem;
-      font-size: 0.88rem;
-      text-align: center;
-      color: var(--global-text-color-light);
-    }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 700px) {
-      .two-col-cards {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .navbar-toggler {
-        display: block;
-      }
-
-      .navbar-right {
-        position: fixed;
-        top: var(--nav-height);
-        left: 0;
-        right: 0;
-        background-color: var(--global-bg-color);
-        border-bottom: 1px solid var(--global-divider-color);
-        flex-direction: column;
-        align-items: flex-end;
-        padding: 0.5rem 20px 0.85rem;
-        display: none;
-      }
-
-      .navbar-right.open {
-        display: flex;
-      }
-
-      .navbar-nav {
-        flex-direction: column;
-        align-items: flex-end;
-        width: 100%;
-      }
-
-      .nav-link {
-        padding: 0.5rem 0;
-      }
-
-      #light-toggle {
-        margin-left: 0;
-        margin-top: 0.35rem;
-      }
-
-      h1.post-title {
-        font-size: 2.05rem;
-      }
-
-      .profile {
-        float: none;
-        width: 62%;
-        max-width: 240px;
-        margin: 0 auto 1.25rem;
-        text-align: center;
-      }
-
-      .bio-text p {
-        text-align: left;
-      }
-
-      .news-table th,
-      .news-table td {
-        display: block;
-        width: 100%;
-        padding: 0;
-      }
-
-      .news-table th {
-        padding-top: 0.6rem;
-        font-size: 0.86rem;
-        color: var(--global-text-color-light);
-      }
-
-      .news-table td {
-        padding-bottom: 0.5rem;
-      }
-
-      .pub-row {
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-
-      .pub-abbr {
-        flex: none;
-        max-width: none;
-      }
-
-      .badge-stack {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .badge-stack .badge {
-        width: auto;
-      }
-
-      .timeline-item {
-        flex-direction: column;
-        gap: 0.2rem;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid var(--global-divider-color);
-      }
-
-      .timeline-item:last-child {
-        border-bottom: 0;
-      }
-
-      .timeline-date {
-        flex: none;
-        padding-top: 0;
-      }
-
-      .timeline-body {
-        padding: 0;
-        border-left: 0;
-      }
-
-      .timeline-body::before {
-        display: none;
-      }
-
-      .skill-row {
-        grid-template-columns: 1fr;
-        gap: 0.15rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .timeline-body::before,
-      .bibtex-panel {
-        transition: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
   <header>
     <nav id="navbar" class="navbar" aria-label="Main navigation">
       <div class="container">
-        <a class="navbar-brand" href="#about"><strong>Luca</strong> Nepote</a>
+        <a class="navbar-brand" href="./">Luca Nepote</a>
         <button class="navbar-toggler" id="nav-toggler" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar-right">
           <span class="icon-bar top-bar"></span>
           <span class="icon-bar middle-bar"></span>
@@ -968,15 +34,14 @@
         </button>
         <div class="navbar-right" id="navbar-right">
           <ul class="navbar-nav">
-            <li class="nav-item active"><a class="nav-link" href="#about">About</a></li>
-            <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
-            <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
-            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-            <li class="nav-item"><a class="nav-link" href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
+            <li class="nav-item active"><a class="nav-link" href="./" aria-current="page">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="research/">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="publications/">Publications</a></li>
+            <li class="nav-item"><a class="nav-link" href="code/">Code</a></li>
+            <li class="nav-item"><a class="nav-link" href="teaching/">Teaching</a></li>
+            <li class="nav-item"><a class="nav-link" href="cv.pdf" target="_blank" rel="noopener">Resume</a></li>
           </ul>
-          <button id="light-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <button id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
             <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
             </svg>
@@ -991,499 +56,322 @@
   </header>
 
   <main class="container">
-    <article id="about">
-      <header class="post-header">
-        <h1 class="post-title"><span class="font-weight-bold">Luca</span> Nepote</h1>
-        <p class="desc">
-          <strong><a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">Eurecom ELLIS Unit</a></strong> PhD Researcher.
-          <strong>Generative Models &amp; Trajectory Inference for AI for Science</strong>.
+    <section class="page-header">
+      <div class="eyebrow">PhD Researcher · Machine Learning</div>
+      <h1 class="page-title">Luca Nepote</h1>
+      <p class="page-desc">
+        PhD student at <strong>Sorbonne Université</strong> &amp; <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener"><strong>EURECOM ELLIS Unit</strong></a>, working on
+        <strong>generative models</strong> and <strong>trajectory inference</strong> for AI for science.
+      </p>
+    </section>
+
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>
+          I am a PhD researcher in Machine Learning at <strong>Sorbonne Université</strong>, hosted at the
+          <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">EURECOM</a> ELLIS Unit in the
+          <a href="https://github.com/eurecom-probai" target="_blank" rel="noopener">ProbAI Lab</a>
+          (<a href="https://www.sophia-antipolis.fr/alpha-sophia-antipolis/" target="_blank" rel="noopener">Alpha AI Center</a>),
+          advised by <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">Pietro Michiardi</a> and
+          <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">Giulio Franzese</a>.
+          Before starting my PhD, I earned a Double MSc Degree in Data Science at EURECOM and Telecommunications
+          Engineering at the Polytechnic of Turin (110/110 cum laude), following a BSc in Physics Engineering at the
+          Polytechnic of Turin.
         </p>
-      </header>
-
-      <div class="bio-section">
-        <div class="profile">
-          <figure>
-            <img src="photo.jpg" alt="Luca Nepote">
-          </figure>
-          <div class="more-info">
-            <p>Eurecom, ProbAI Lab</p>
-            <p>Sophia Antipolis, France</p>
-          </div>
-        </div>
-
-        <div class="bio-text">
-          <p>
-            I am a PhD researcher in Machine Learning at <strong>Sorbonne Université</strong>, hosted at the
-            <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">Eurecom</a> ELLIS Unit in the
-            <a href="https://github.com/eurecom-probai" target="_blank" rel="noopener">ProbAI Lab</a>
-            (<a href="https://www.sophia-antipolis.fr/alpha-sophia-antipolis/" target="_blank" rel="noopener">Alpha AI Center</a>),
-            advised by <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">Pietro Michiardi</a> and
-            <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">Giulio Franzese</a>.
-            I previously completed a Double MSc Degree in Data Science at Eurecom and Telecommunications Engineering at the
-            Polytechnic of Turin (110/110 cum laude), following a BSc in Physics Engineering at the Polytechnic of Turin.
-          </p>
-          <p>
-            My research focuses on <strong>generative models</strong> and <strong>trajectory inference</strong> for
-            biological applications and AI for science—including principled methods for evaluating inferred dynamics
-            directly in function space. Previously, I worked on Quantum Machine Learning and Variational Quantum Algorithms
-            during a research internship at <a href="https://amadeus.com/en" target="_blank" rel="noopener">Amadeus IT</a>,
-            and on computational modeling of magnetic hyperthermia and MRI at
-            <a href="https://www.inrim.it/en" target="_blank" rel="noopener">INRiM</a>.
-          </p>
-          <p>
-            I am currently seeking a <strong>3–6 month research internship for spring/summer 2027</strong> in generative
-            modeling and AI for science.
-          </p>
-        </div>
-
-        <div class="contact-box">
-          <p>
-            Feel free to <a href="mailto:luca.nepote2000@gmail.com">reach out</a> if you wish to collaborate,
-            exchange ideas, or discuss research internship opportunities.
-          </p>
-          <p>
-            <strong>Contacts:</strong>&nbsp;&nbsp;
-            <span class="contact-links">
-              <a href="mailto:luca.nepote2000@gmail.com">luca.nepote2000@gmail.com</a>
-              <span class="contact-sep">|</span>
-              <a href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-              <span class="contact-sep">|</span>
-              <a href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub</a>
-              <span class="contact-sep">|</span>
-              <a href="https://www.linkedin.com/in/luca-nepote/" target="_blank" rel="noopener">LinkedIn</a>
-              <span class="contact-sep">|</span>
-              <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
-            </span>
-          </p>
-        </div>
+        <p>
+          My <a href="research/">research</a> focuses on <strong>generative models</strong> and
+          <strong>trajectory inference</strong> for biological applications—including principled methodologies to
+          evaluate inferred dynamics directly in function space. Previously, I explored Quantum Machine Learning and
+          Variational Quantum Algorithms as a research intern at
+          <a href="https://amadeus.com/en" target="_blank" rel="noopener">Amadeus IT</a>, and worked on computational
+          modeling for magnetic hyperthermia and MRI at
+          <a href="https://www.inrim.it/en" target="_blank" rel="noopener">INRiM</a>.
+        </p>
+        <p>
+          I am currently seeking a <strong>3–6 month research internship for spring/summer 2027</strong> in generative
+          modeling and AI for science.
+        </p>
       </div>
 
-      <!-- ==================== NEWS ==================== -->
-      <section class="content-section" id="news">
-        <h2>News</h2>
-        <table class="news-table">
-          <tbody>
-            <tr>
-              <th scope="row">2026</th>
-              <td>
-                <a href="https://openreview.net/forum?id=cpKJ2GlnYT" target="_blank" rel="noopener">Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference</a>
-                accepted at <strong>ICML 2026</strong> (Main Conference, Seoul).
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Jun 2025</th>
-              <td>
-                Started my PhD in Machine Learning at <strong>Sorbonne Université</strong> &amp;
-                <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">Eurecom ELLIS Unit</a> (ProbAI Lab),
-                advised by <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">Pietro Michiardi</a> and
-                <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">Giulio Franzese</a>.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Jun 2025</th>
-              <td>
-                <a href="https://ieeexplore.ieee.org/document/11228637" target="_blank" rel="noopener">Variational Inference for Quantum HyperNetworks</a>
-                accepted with an <strong>Oral</strong> presentation at the <strong>IJCNN 2025</strong> Quantum Workshop in Rome.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Sep 2024</th>
-              <td>
-                Joined <a href="https://amadeus.com/en" target="_blank" rel="noopener">Amadeus IT</a> (Research Team) as a
-                Quantum AI Research Intern.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+      <figure class="profile-card">
+        <img src="photo.jpg" alt="Luca Nepote">
+        <figcaption class="profile-meta">
+          <p>EURECOM · ProbAI Lab</p>
+          <p>Sophia Antipolis, France</p>
+        </figcaption>
+      </figure>
+    </div>
 
-      <!-- ==================== PUBLICATIONS ==================== -->
-      <section class="content-section publications" id="publications">
-        <h2>Publications</h2>
-        <ol class="bibliography">
-          <li>
-            <div class="pub-row">
-              <div class="pub-abbr">
-                <div class="badge-stack">
-                  <abbr class="badge">ICML</abbr>
-                </div>
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference</div>
-                <div class="pub-authors">
-                  Chao Wang*, <em class="me">Luca Nepote*</em>, Giulio Franzese, and Pietro Michiardi
-                  <span class="eq-note">(*equal contribution)</span>
-                </div>
-                <div class="pub-periodical">
-                  <em class="journal">International Conference on Machine Learning (ICML)</em>, 2026 · Seoul
-                </div>
-                <div class="pub-links">
-                  <button type="button" class="btn-outline bibtex-toggle" aria-expanded="false" aria-controls="bib-wang2026">Bibtex</button>
-                  <a href="https://arxiv.org/pdf/2604.20775" class="btn-outline" target="_blank" rel="noopener">PDF</a>
-                  <a href="https://openreview.net/forum?id=cpKJ2GlnYT" class="btn-outline" target="_blank" rel="noopener">OpenReview</a>
-                  <a href="https://github.com/eurecom-probai/functional-kl" class="btn-outline" target="_blank" rel="noopener">Code</a>
-                </div>
-                <div class="bibtex-panel" id="bib-wang2026">
-                  <div class="bibtex-wrapper">
-                    <button type="button" class="copy-btn" data-copy-target="code-wang2026">Copy</button>
-                    <pre id="code-wang2026">@inproceedings{wang2026relative,
+    <div class="contact-strip">
+      <p class="contact-strip__note">
+        Feel free to <a href="mailto:luca.nepote2000@gmail.com">get in touch</a> to discuss collaborations, research ideas, or internship opportunities.
+      </p>
+      <div class="pill-links">
+        <a class="pill-link pill-link--primary" href="mailto:luca.nepote2000@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email
+        </a>
+        <a class="pill-link" href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="pill-link" href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill-link" href="https://www.linkedin.com/in/luca-nepote/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill-link" href="cv.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+
+    <!-- ==================== NEWS ==================== -->
+    <section class="content-section" id="news">
+      <div class="section-header">
+        <h2>News</h2>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026</span>
+          <span class="news-text">
+            <a href="https://openreview.net/forum?id=cpKJ2GlnYT" target="_blank" rel="noopener">Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference</a>
+            accepted at <strong>ICML 2026</strong> (Main Conference, Seoul).
+          </span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Jun 2025</span>
+          <span class="news-text">
+            Started my PhD in Machine Learning at <strong>Sorbonne Université</strong> &amp;
+            <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">EURECOM ELLIS Unit</a> (ProbAI Lab),
+            advised by <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">Pietro Michiardi</a> and
+            <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">Giulio Franzese</a>.
+          </span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Jun 2025</span>
+          <span class="news-text">
+            <a href="https://ieeexplore.ieee.org/document/11228637" target="_blank" rel="noopener">Variational Inference for Quantum HyperNetworks</a>
+            accepted with an <strong>Oral</strong> presentation at the <strong>IJCNN 2025</strong> Quantum Workshop in Rome.
+          </span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Sep 2024</span>
+          <span class="news-text">
+            Joined <a href="https://amadeus.com/en" target="_blank" rel="noopener">Amadeus IT</a> (Research Team) as a Quantum AI Research Intern.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== SELECTED PUBLICATIONS ==================== -->
+    <section class="content-section" id="selected-publications">
+      <div class="section-header">
+        <h2>Selected Publications</h2>
+        <a class="section-more" href="publications/">All publications &rarr;</a>
+      </div>
+
+      <ol class="pub-list">
+        <li class="pub-card">
+          <div class="pub-badges">
+            <span class="venue-pill">ICML 2026</span>
+            <span class="venue-pill venue-pill--subtle">Main Conference</span>
+          </div>
+          <h3 class="pub-title">Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference</h3>
+          <div class="pub-authors">
+            Chao Wang*, <span class="me">Luca Nepote*</span>, Giulio Franzese, and Pietro Michiardi
+            <span class="eq-note">(*equal contribution)</span>
+          </div>
+          <div class="pub-venue"><em>International Conference on Machine Learning (ICML)</em>, 2026 · Seoul</div>
+          <div class="pub-actions">
+            <button type="button" class="action-btn bibtex-toggle" aria-expanded="false" aria-controls="home-bib-wang2026">BibTeX</button>
+            <a href="https://arxiv.org/pdf/2604.20775" class="action-btn" target="_blank" rel="noopener">PDF</a>
+            <a href="https://openreview.net/forum?id=cpKJ2GlnYT" class="action-btn" target="_blank" rel="noopener">OpenReview</a>
+            <a href="https://github.com/eurecom-probai/functional-kl" class="action-btn" target="_blank" rel="noopener">Code</a>
+          </div>
+          <div class="bibtex-panel" id="home-bib-wang2026">
+            <div class="bibtex-wrapper">
+              <button type="button" class="copy-btn" data-copy-target="home-code-wang2026">Copy</button>
+              <pre id="home-code-wang2026">@inproceedings{wang2026relative,
   title     = {Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference},
   author    = {Wang, Chao and Nepote, Luca and Franzese, Giulio and Michiardi, Pietro},
   booktitle = {International Conference on Machine Learning (ICML)},
   year      = {2026},
   url       = {https://openreview.net/forum?id=cpKJ2GlnYT}
 }</pre>
-                  </div>
-                </div>
-              </div>
             </div>
-          </li>
+          </div>
+        </li>
 
-          <li>
-            <div class="pub-row">
-              <div class="pub-abbr">
-                <div class="badge-stack">
-                  <abbr class="badge">IJCNN</abbr>
-                  <abbr class="badge red">Oral Presentation</abbr>
-                </div>
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">Variational Inference for Quantum HyperNetworks</div>
-                <div class="pub-authors">
-                  <em class="me">Luca Nepote</em>, Alix Lhéritier, Nicolas Bondoux, Marios Kountouris, and Maurizio Filippone
-                </div>
-                <div class="pub-periodical">
-                  <em class="journal">International Joint Conference on Neural Networks (IJCNN)</em>, 2025 · Rome
-                </div>
-                <div class="pub-award">Oral Presentation at the IJCNN 2025 Quantum Workshop</div>
-                <div class="pub-links">
-                  <button type="button" class="btn-outline bibtex-toggle" aria-expanded="false" aria-controls="bib-nepote2025">Bibtex</button>
-                  <a href="https://ieeexplore.ieee.org/document/11228637" class="btn-outline" target="_blank" rel="noopener">IEEE</a>
-                  <a href="https://arxiv.org/pdf/2506.05888" class="btn-outline" target="_blank" rel="noopener">PDF</a>
-                </div>
-                <div class="bibtex-panel" id="bib-nepote2025">
-                  <div class="bibtex-wrapper">
-                    <button type="button" class="copy-btn" data-copy-target="code-nepote2025">Copy</button>
-                    <pre id="code-nepote2025">@inproceedings{nepote2025variational,
+        <li class="pub-card">
+          <div class="pub-badges">
+            <span class="venue-pill">IJCNN 2025</span>
+            <span class="venue-pill venue-pill--highlight">Oral Presentation</span>
+          </div>
+          <h3 class="pub-title">Variational Inference for Quantum HyperNetworks</h3>
+          <div class="pub-authors">
+            <span class="me">Luca Nepote</span>, Alix Lhéritier, Nicolas Bondoux, Marios Kountouris, and Maurizio Filippone
+          </div>
+          <div class="pub-venue"><em>International Joint Conference on Neural Networks (IJCNN)</em>, 2025 · Rome</div>
+          <div class="pub-award">Oral Presentation at the IJCNN 2025 Quantum Workshop</div>
+          <div class="pub-actions">
+            <button type="button" class="action-btn bibtex-toggle" aria-expanded="false" aria-controls="home-bib-nepote2025">BibTeX</button>
+            <a href="https://arxiv.org/pdf/2506.05888" class="action-btn" target="_blank" rel="noopener">PDF</a>
+            <a href="https://ieeexplore.ieee.org/document/11228637" class="action-btn" target="_blank" rel="noopener">IEEE</a>
+          </div>
+          <div class="bibtex-panel" id="home-bib-nepote2025">
+            <div class="bibtex-wrapper">
+              <button type="button" class="copy-btn" data-copy-target="home-code-nepote2025">Copy</button>
+              <pre id="home-code-nepote2025">@inproceedings{nepote2025variational,
   title     = {Variational Inference for Quantum HyperNetworks},
   author    = {Nepote, Luca and Lh{\'e}ritier, Alix and Bondoux, Nicolas and Kountouris, Marios and Filippone, Maurizio},
   booktitle = {International Joint Conference on Neural Networks (IJCNN)},
   year      = {2025},
   doi       = {10.1109/IJCNN64981.2025.11228637}
 }</pre>
-                  </div>
-                </div>
-              </div>
             </div>
-          </li>
-        </ol>
-      </section>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-      <!-- ==================== RESEARCH EXPERIENCE ==================== -->
-      <section class="content-section" id="experience">
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="content-section" id="experience">
+      <div class="section-header">
         <h2>Research Experience</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-date">Jun 2025 – Present</span>
-            <div class="timeline-body">
-              <span class="timeline-title">PhD Researcher</span>
-              <div class="timeline-org">
-                <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener"><em>Eurecom ELLIS Unit (ProbAI Lab)</em></a>, Sophia Antipolis, France
-              </div>
-              <ul class="timeline-bullets">
-                <li>Working on generative models and trajectory inference methods for biological applications.</li>
-                <li>Developed a novel methodology to evaluate trajectory inference methods in function space (<a href="https://github.com/eurecom-probai/functional-kl" target="_blank" rel="noopener">code</a>).</li>
-                <li>Teaching Assistant: <em>Advanced Topics in Deep Learning</em>.</li>
-              </ul>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">Jun 2025 – Present</span>
+          <div class="timeline-body">
+            <span class="timeline-title">PhD Researcher</span>
+            <div class="timeline-org">
+              <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">EURECOM ELLIS Unit (ProbAI Lab)</a> · Sophia Antipolis, France
             </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">Sep 2024 – Feb 2025</span>
-            <div class="timeline-body">
-              <span class="timeline-title">Quantum AI Research Intern</span>
-              <div class="timeline-org">
-                <a href="https://amadeus.com/en" target="_blank" rel="noopener"><em>Amadeus IT (Research Team)</em></a>, Villeneuve Loubet, France
-              </div>
-              <ul class="timeline-bullets">
-                <li>Explored Variational Quantum Algorithms for Quantum Machine Learning to enhance AI energy scalability.</li>
-                <li>Improved classification accuracy by 10% by integrating a Variational Quantum Algorithm and Variational Inference with Binary Neural Networks.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">Nov 2021 – Jun 2022</span>
-            <div class="timeline-body">
-              <span class="timeline-title">Research Intern</span>
-              <div class="timeline-org">
-                <a href="https://www.inrim.it/en" target="_blank" rel="noopener"><em>INRiM — National Institute of Metrological Research</em></a>, Turin, Italy
-              </div>
-              <ul class="timeline-bullets">
-                <li>Explored and automated mathematical models for magnetic hyperthermia, simulating pre-clinical tests for different nanoparticles.</li>
-                <li>Used ML models in MATLAB to generalize results to unseen data, reducing the need for additional real-world tests.</li>
-              </ul>
-            </div>
+            <ul class="timeline-bullets">
+              <li>Working on generative models and trajectory inference methods for biological applications.</li>
+              <li>Developed a methodology to evaluate trajectory inference methods in function space (<a href="https://github.com/eurecom-probai/functional-kl" target="_blank" rel="noopener">code</a>).</li>
+            </ul>
           </div>
         </div>
-      </section>
 
-      <!-- ==================== EDUCATION ==================== -->
-      <section class="content-section" id="education">
+        <div class="timeline-item">
+          <span class="timeline-date">Sep 2024 – Feb 2025</span>
+          <div class="timeline-body">
+            <span class="timeline-title">Quantum AI Research Intern</span>
+            <div class="timeline-org">
+              <a href="https://amadeus.com/en" target="_blank" rel="noopener">Amadeus IT (Research Team)</a> · Villeneuve-Loubet, France
+            </div>
+            <ul class="timeline-bullets">
+              <li>Explored Variational Quantum Algorithms for Quantum Machine Learning to enhance AI energy scalability.</li>
+              <li>Improved classification accuracy by 10% by integrating a Variational Quantum Algorithm and Variational Inference with Binary Neural Networks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">Nov 2021 – Jun 2022</span>
+          <div class="timeline-body">
+            <span class="timeline-title">Research Intern</span>
+            <div class="timeline-org">
+              <a href="https://www.inrim.it/en" target="_blank" rel="noopener">INRiM — National Institute of Metrological Research</a> · Turin, Italy
+            </div>
+            <ul class="timeline-bullets">
+              <li>Explored and automated mathematical models for magnetic hyperthermia, simulating pre-clinical tests for nanoparticles.</li>
+              <li>Trained ML models in MATLAB to generalize simulation outcomes to unseen regimes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="content-section" id="education">
+      <div class="section-header">
         <h2>Education</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-date">2025 – Present</span>
-            <div class="timeline-body">
-              <span class="timeline-title">PhD in Machine Learning</span>
-              <div class="timeline-org"><em>Sorbonne Université &amp; Eurecom ELLIS Unit</em>, Sophia Antipolis, France</div>
-              <ul class="timeline-bullets">
-                <li>
-                  Hosted at Eurecom, ProbAI Lab (<a href="https://www.sophia-antipolis.fr/alpha-sophia-antipolis/" target="_blank" rel="noopener">Alpha AI Center</a>).
-                  Advisors: <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">P. Michiardi</a>,
-                  <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">G. Franzese</a>.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">2023 – 2025</span>
-            <div class="timeline-body">
-              <span class="timeline-title">MSc in Data Science</span>
-              <div class="timeline-org"><em>Eurecom</em>, Sophia Antipolis, France</div>
-              <ul class="timeline-bullets">
-                <li>Double Degree in Data Science and Telecommunications Engineering.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">2022 – 2025</span>
-            <div class="timeline-body">
-              <span class="timeline-title">MSc in Telecommunications Engineering</span>
-              <div class="timeline-org"><em>Polytechnic of Turin</em>, Turin, Italy</div>
-              <ul class="timeline-bullets">
-                <li>Grade: 110/110 cum laude. Double Degree in Data Science and Telecommunications Engineering.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">2019 – 2022</span>
-            <div class="timeline-body">
-              <span class="timeline-title">BSc in Physics Engineering</span>
-              <div class="timeline-org"><em>Polytechnic of Turin</em>, Turin, Italy</div>
-              <ul class="timeline-bullets">
-                <li>Grade: 108/110. Thesis: “Numerical Modeling of Magnetic Resonance Imaging: Calculation of T2 Parameter of Tissues”, INRiM.</li>
-              </ul>
-            </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">2025 – Present</span>
+          <div class="timeline-body">
+            <span class="timeline-title">PhD in Machine Learning</span>
+            <div class="timeline-org">Sorbonne Université &amp; EURECOM ELLIS Unit · Sophia Antipolis, France</div>
+            <ul class="timeline-bullets">
+              <li>
+                Hosted at ProbAI Lab (<a href="https://www.sophia-antipolis.fr/alpha-sophia-antipolis/" target="_blank" rel="noopener">Alpha AI Center</a>).
+                Advisors: <a href="https://michiard.eurecom.io/" target="_blank" rel="noopener">P. Michiardi</a>,
+                <a href="https://franzese.eurecom.io/" target="_blank" rel="noopener">G. Franzese</a>.
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
 
-      <!-- ==================== TECHNICAL SKILLS ==================== -->
-      <section class="content-section" id="skills">
-        <h2>Technical Skills</h2>
+        <div class="timeline-item">
+          <span class="timeline-date">2023 – 2025</span>
+          <div class="timeline-body">
+            <span class="timeline-title">MSc in Data Science</span>
+            <div class="timeline-org">EURECOM · Sophia Antipolis, France</div>
+            <ul class="timeline-bullets">
+              <li>Double Degree in Data Science and Telecommunications Engineering.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2022 – 2025</span>
+          <div class="timeline-body">
+            <span class="timeline-title">MSc in Telecommunications Engineering</span>
+            <div class="timeline-org">Polytechnic of Turin · Turin, Italy</div>
+            <ul class="timeline-bullets">
+              <li>Grade: 110/110 cum laude. Double Degree in Data Science and Telecommunications Engineering.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2019 – 2022</span>
+          <div class="timeline-body">
+            <span class="timeline-title">BSc in Physics Engineering</span>
+            <div class="timeline-org">Polytechnic of Turin · Turin, Italy</div>
+            <ul class="timeline-bullets">
+              <li>Grade: 108/110. Thesis: “Numerical Modeling of Magnetic Resonance Imaging: Calculation of T2 Parameter of Tissues”, INRiM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AWARDS & COURSES ==================== -->
+    <section class="content-section" id="awards">
+      <div class="section-header">
+        <h2>Certifications &amp; Scholarships</h2>
+      </div>
+      <div class="two-col-grid">
         <div class="info-card">
-          <div class="skill-row">
-            <div class="skill-cat">Programming</div>
-            <div class="skill-items">Python, MATLAB</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-cat">ML Frameworks</div>
-            <div class="skill-items">PyTorch, TensorFlow, JAX, Qujax, Qiskit</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-cat">Architectures</div>
-            <div class="skill-items">Generative / Diffusion Models, VAEs, Variational Inference, HyperNetworks</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-cat">Tools</div>
-            <div class="skill-items">Git / GitHub, Linux / Unix, LaTeX</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-cat">Languages</div>
-            <div class="skill-items">Italian (Native), English (Professional), French (Intermediate)</div>
-          </div>
+          <h3>Courses &amp; Summer Schools</h3>
+          <ul class="compact-list">
+            <li>Qiskit Global Summer School 2024 — “Path to Utility” <span class="meta">IBM</span></li>
+            <li>Qiskit Global Summer School 2023 — “From Theory to Implementation” <span class="meta">IBM</span></li>
+            <li>CODAS Summer School 2023 — BIP ERASMUS+ <span class="meta">Aalto University</span></li>
+            <li>Project Management 2024 <span class="meta">EURECOM</span></li>
+          </ul>
         </div>
-      </section>
-
-      <!-- ==================== CERTIFICATIONS & SCHOLARSHIPS ==================== -->
-      <section class="content-section" id="more">
-        <h2>Certifications &amp; Awards</h2>
-        <div class="two-col-cards">
-          <div class="info-card">
-            <h3>Courses &amp; Certifications</h3>
-            <ul class="compact-list">
-              <li>
-                Qiskit Global Summer School 2024 — “Path to Utility”
-                <span class="meta">IBM</span>
-              </li>
-              <li>
-                Qiskit Global Summer School 2023 — “From Theory to Implementation”
-                <span class="meta">IBM</span>
-              </li>
-              <li>
-                CODAS Summer School 2023 — BIP ERASMUS+
-                <span class="meta">Aalto University</span>
-              </li>
-              <li>
-                Project Management 2024
-                <span class="meta">Eurecom</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <h3>Scholarships</h3>
-            <ul class="compact-list">
-              <li>
-                Scholarship, Double Degree Program
-                <span class="meta">Polytechnic of Turin – Eurecom</span>
-              </li>
-              <li>
-                Scholarship, CODAS Summer School
-                <span class="meta">Aalto University</span>
-              </li>
-              <li>
-                Tuition Reduction for Merit
-                <span class="meta">Polytechnic of Turin</span>
-              </li>
-            </ul>
-          </div>
+        <div class="info-card">
+          <h3>Scholarships &amp; Honors</h3>
+          <ul class="compact-list">
+            <li>Scholarship, Double Degree Program <span class="meta">Polytechnic of Turin – EURECOM</span></li>
+            <li>Scholarship, CODAS Summer School <span class="meta">Aalto University</span></li>
+            <li>Tuition Reduction for Merit <span class="meta">Polytechnic of Turin</span></li>
+          </ul>
         </div>
-
-        <!-- ============================================================
-             OPTIONAL: Add a Selected Talks section later using the timeline layout:
-             <section class="content-section" id="talks">
-               <h2>Selected Talks</h2>
-               <div class="timeline">
-                 <div class="timeline-item">
-                   <span class="timeline-date">Mon YYYY</span>
-                   <div class="timeline-body">
-                     <span class="timeline-title">Talk Title</span>
-                     <div class="timeline-org"><em>Venue / Institution</em>, City</div>
-                   </div>
-                 </div>
-               </div>
-             </section>
-             ============================================================ -->
-      </section>
-    </article>
+      </div>
+    </section>
   </main>
 
-  <footer class="sticky-bottom">
-    <div class="container">
-      &copy; Copyright 2026 Luca Nepote. Sophia Antipolis, France.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Luca Nepote · Sophia Antipolis, France</span>
+      <div class="footer-links">
+        <a href="mailto:luca.nepote2000@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/luca-nepote/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      // Theme toggle (light / dark)
-      var toggleBtn = document.getElementById('light-toggle');
-      toggleBtn.addEventListener('click', function () {
-        var root = document.documentElement;
-        root.classList.add('transition');
-        var isDark = root.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          root.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'light');
-        } else {
-          root.setAttribute('data-theme', 'dark');
-          localStorage.setItem('theme', 'dark');
-        }
-        window.setTimeout(function () {
-          root.classList.remove('transition');
-        }, 400);
-      });
-
-      // Mobile navigation toggle
-      var navToggler = document.getElementById('nav-toggler');
-      var navMenu = document.getElementById('navbar-right');
-      navToggler.addEventListener('click', function () {
-        var isOpen = navMenu.classList.toggle('open');
-        navToggler.classList.toggle('open', isOpen);
-        navToggler.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      navMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navMenu.classList.remove('open');
-          navToggler.classList.remove('open');
-          navToggler.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      // Reading progress bar & sticky navbar brand visibility
-      var progress = document.getElementById('progress');
-      var navBrand = document.querySelector('.navbar-brand');
-      var heroTitle = document.querySelector('.post-title');
-      function updateProgress() {
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var scrolled = window.scrollY || document.documentElement.scrollTop;
-        progress.max = docHeight > 0 ? docHeight : 1;
-        progress.value = docHeight > 0 ? Math.min(scrolled, docHeight) : 0;
-        if (navBrand && heroTitle) {
-          navBrand.classList.toggle('visible', scrolled > heroTitle.offsetTop + heroTitle.offsetHeight);
-        }
-      }
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress);
-      updateProgress();
-
-      // Active navigation link on scroll
-      var navItems = Array.from(document.querySelectorAll('.navbar-nav .nav-item'));
-      var sectionLinks = navItems
-        .map(function (item) {
-          var a = item.querySelector('a[href^="#"]');
-          if (!a) return null;
-          var target = document.querySelector(a.getAttribute('href'));
-          return target ? { item: item, target: target } : null;
-        })
-        .filter(Boolean);
-
-      function updateActiveNav() {
-        var scrollPos = window.scrollY + 110;
-        var current = sectionLinks[0];
-        for (var i = 0; i < sectionLinks.length; i++) {
-          if (sectionLinks[i].target.offsetTop <= scrollPos) {
-            current = sectionLinks[i];
-          }
-        }
-        sectionLinks.forEach(function (entry) {
-          entry.item.classList.toggle('active', entry === current);
-        });
-      }
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
-
-      // BibTeX toggles
-      document.querySelectorAll('.bibtex-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var panel = document.getElementById(btn.getAttribute('aria-controls'));
-          if (!panel) return;
-          var isOpen = panel.classList.toggle('open');
-          btn.setAttribute('aria-expanded', String(isOpen));
-        });
-      });
-
-      // Copy BibTeX to clipboard
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var codeEl = document.getElementById(btn.getAttribute('data-copy-target'));
-          if (!codeEl) return;
-          var text = codeEl.textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = 'Copied!';
-              window.setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
-            });
-          }
-        });
-      });
-    })();
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

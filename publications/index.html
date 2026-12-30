@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Publications — Luca Nepote</title>
+  <meta name="author" content="Luca Nepote">
+  <meta name="description" content="Academic publications by Luca Nepote in machine learning, generative models, trajectory inference, and quantum machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if ((saved || (prefersDark ? 'dark' : 'light')) === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav id="navbar" class="navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="../">Luca Nepote</a>
+        <button class="navbar-toggler" id="nav-toggler" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar-right">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
+        <div class="navbar-right" id="navbar-right">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="../">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="../research/">Research</a></li>
+            <li class="nav-item active"><a class="nav-link" href="./" aria-current="page">Publications</a></li>
+            <li class="nav-item"><a class="nav-link" href="../code/">Code</a></li>
+            <li class="nav-item"><a class="nav-link" href="../teaching/">Teaching</a></li>
+            <li class="nav-item"><a class="nav-link" href="../cv.pdf" target="_blank" rel="noopener">Resume</a></li>
+          </ul>
+          <button id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM4.22 18.36l1.42-1.41a1 1 0 1 1 1.41 1.41l-1.41 1.42a1 1 0 0 1-1.42-1.42zm12.73-12.72 1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <progress id="progress" value="0" max="100" aria-hidden="true"></progress>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div class="eyebrow">Papers &amp; Preprints</div>
+      <h1 class="page-title page-title--sub">Publications</h1>
+      <p class="page-desc">
+        An up-to-date list of publications is also available on
+        <a href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
+      </p>
+    </section>
+
+    <h2 class="pub-year-heading">
+      <span>2026</span>
+    </h2>
+    <ol class="pub-list">
+      <li class="pub-card">
+        <div class="pub-badges">
+          <span class="venue-pill">ICML 2026</span>
+          <span class="venue-pill venue-pill--subtle">Main Conference</span>
+        </div>
+        <h3 class="pub-title">Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference</h3>
+        <div class="pub-authors">
+          Chao Wang*, <span class="me">Luca Nepote*</span>, Giulio Franzese, and Pietro Michiardi
+          <span class="eq-note">(*equal contribution)</span>
+        </div>
+        <div class="pub-venue"><em>International Conference on Machine Learning (ICML)</em>, 2026 · Seoul</div>
+        <div class="pub-actions">
+          <button type="button" class="action-btn bibtex-toggle" aria-expanded="false" aria-controls="bib-wang2026">BibTeX</button>
+          <a href="https://arxiv.org/pdf/2604.20775" class="action-btn" target="_blank" rel="noopener">PDF</a>
+          <a href="https://openreview.net/forum?id=cpKJ2GlnYT" class="action-btn" target="_blank" rel="noopener">OpenReview</a>
+          <a href="https://github.com/eurecom-probai/functional-kl" class="action-btn" target="_blank" rel="noopener">Code</a>
+        </div>
+        <div class="bibtex-panel" id="bib-wang2026">
+          <div class="bibtex-wrapper">
+            <button type="button" class="copy-btn" data-copy-target="code-wang2026">Copy</button>
+            <pre id="code-wang2026">@inproceedings{wang2026relative,
+  title     = {Relative Entropy Estimation in Function Space: Theory and Applications to Trajectory Inference},
+  author    = {Wang, Chao and Nepote, Luca and Franzese, Giulio and Michiardi, Pietro},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=cpKJ2GlnYT}
+}</pre>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <h2 class="pub-year-heading">
+      <span>2025</span>
+    </h2>
+    <ol class="pub-list">
+      <li class="pub-card">
+        <div class="pub-badges">
+          <span class="venue-pill">IJCNN 2025</span>
+          <span class="venue-pill venue-pill--highlight">Oral Presentation</span>
+        </div>
+        <h3 class="pub-title">Variational Inference for Quantum HyperNetworks</h3>
+        <div class="pub-authors">
+          <span class="me">Luca Nepote</span>, Alix Lhéritier, Nicolas Bondoux, Marios Kountouris, and Maurizio Filippone
+        </div>
+        <div class="pub-venue"><em>International Joint Conference on Neural Networks (IJCNN)</em>, 2025 · Rome</div>
+        <div class="pub-award">Oral Presentation at the IJCNN 2025 Quantum Workshop</div>
+        <div class="pub-actions">
+          <button type="button" class="action-btn bibtex-toggle" aria-expanded="false" aria-controls="bib-nepote2025">BibTeX</button>
+          <a href="https://arxiv.org/pdf/2506.05888" class="action-btn" target="_blank" rel="noopener">PDF</a>
+          <a href="https://ieeexplore.ieee.org/document/11228637" class="action-btn" target="_blank" rel="noopener">IEEE</a>
+        </div>
+        <div class="bibtex-panel" id="bib-nepote2025">
+          <div class="bibtex-wrapper">
+            <button type="button" class="copy-btn" data-copy-target="code-nepote2025">Copy</button>
+            <pre id="code-nepote2025">@inproceedings{nepote2025variational,
+  title     = {Variational Inference for Quantum HyperNetworks},
+  author    = {Nepote, Luca and Lh{\'e}ritier, Alix and Bondoux, Nicolas and Kountouris, Marios and Filippone, Maurizio},
+  booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  year      = {2025},
+  doi       = {10.1109/IJCNN64981.2025.11228637}
+}</pre>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Luca Nepote · Sophia Antipolis, France</span>
+      <div class="footer-links">
+        <a href="mailto:luca.nepote2000@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/luca-nepote/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Teaching — Luca Nepote</title>
+  <meta name="author" content="Luca Nepote">
+  <meta name="description" content="Teaching, lecturing, student project supervision, and academic mentoring by Luca Nepote at EURECOM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if ((saved || (prefersDark ? 'dark' : 'light')) === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav id="navbar" class="navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="../">Luca Nepote</a>
+        <button class="navbar-toggler" id="nav-toggler" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar-right">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
+        <div class="navbar-right" id="navbar-right">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="../">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="../research/">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../publications/">Publications</a></li>
+            <li class="nav-item"><a class="nav-link" href="../code/">Code</a></li>
+            <li class="nav-item active"><a class="nav-link" href="./" aria-current="page">Teaching</a></li>
+            <li class="nav-item"><a class="nav-link" href="../cv.pdf" target="_blank" rel="noopener">Resume</a></li>
+          </ul>
+          <button id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM4.22 18.36l1.42-1.41a1 1 0 1 1 1.41 1.41l-1.41 1.42a1 1 0 0 1-1.42-1.42zm12.73-12.72 1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <progress id="progress" value="0" max="100" aria-hidden="true"></progress>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <div class="eyebrow">EURECOM · Sophia Antipolis</div>
+      <h1 class="page-title page-title--sub">Teaching &amp; Mentoring</h1>
+      <p class="page-desc">
+        Courses, lectures, student semester project supervision, and research mentoring at
+        <a href="https://www.eurecom.fr/en" target="_blank" rel="noopener">EURECOM</a>.
+      </p>
+    </section>
+
+    <div class="callout">
+      <p>
+        <strong>Interested in a semester project?</strong> If you are an EURECOM student interested in generative models,
+        trajectory inference, or AI for science, feel free to <a href="mailto:luca.nepote2000@gmail.com">reach out by email</a>.
+      </p>
+    </div>
+
+    <!-- ==================== COURSES & LECTURES ==================== -->
+    <section class="content-section" id="courses">
+      <div class="section-header">
+        <h2>Courses &amp; Lectures</h2>
+      </div>
+
+      <div class="teaching-card">
+        <div class="teaching-card__top">
+          <h3 class="teaching-card__title">Advanced Topics in Deep Learning</h3>
+          <span class="teaching-card__role">Teaching Assistant</span>
+        </div>
+        <p class="teaching-card__org">EURECOM · Sophia Antipolis, France</p>
+        <p class="teaching-card__desc">
+          Assisted students with lab sessions, coursework, and conceptual foundations in modern deep learning and generative modeling.
+        </p>
+      </div>
+
+      <div class="teaching-card">
+        <div class="teaching-card__top">
+          <h3 class="teaching-card__title">Optimization Theory and Applications</h3>
+          <span class="teaching-card__role">Guest Lecture</span>
+        </div>
+        <p class="teaching-card__org">EURECOM · Sophia Antipolis, France</p>
+        <p class="teaching-card__desc">
+          Delivered a lecture on <em>“Stochastic Gradient Descent and its Variants”</em>, covering stochastic optimization dynamics, variance, momentum, and adaptive methods.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SEMESTER PROJECTS ==================== -->
+    <section class="content-section" id="supervision">
+      <div class="section-header">
+        <h2>Semester Project Supervision</h2>
+      </div>
+
+      <div class="teaching-card">
+        <div class="teaching-card__top">
+          <h3 class="teaching-card__title">MSc Semester Projects</h3>
+          <span class="teaching-card__role">Supervisor</span>
+        </div>
+        <p class="teaching-card__org">EURECOM · ProbAI Lab</p>
+        <p class="teaching-card__desc">
+          Supervising graduate semester projects at EURECOM on generative modeling, trajectory inference, and machine learning for scientific applications.
+        </p>
+        <ul class="project-list">
+          <li><strong>Mattia Molinari</strong> (2025, EURECOM) — Trajectory inference for biological process</li>
+          <li><strong>Wassim Abad</strong> (2026, EURECOM) — Trajectory inference for biological process</li>
+          <li><strong>Saad Abbaoui</strong> (2026, EURECOM) — Trajectory inference for biological process</li>
+          <li><strong>Van-Anh Diep</strong> (2026, EURECOM) — Trajectory inference for biological process</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== MENTORING & OUTREACH ==================== -->
+    <section class="content-section" id="mentoring">
+      <div class="section-header">
+        <h2>Mentoring &amp; Academic Outreach</h2>
+      </div>
+
+      <div class="teaching-card">
+        <div class="teaching-card__top">
+          <h3 class="teaching-card__title">Awareness to Research</h3>
+          <span class="teaching-card__role">Volunteer Mentor</span>
+        </div>
+        <p class="teaching-card__org">EURECOM · Sophia Antipolis, France</p>
+        <p class="teaching-card__desc">
+          Volunteered for EURECOM’s <em>Awareness to Research</em> course, meeting with students to share perspectives on research life, doctoral studies, and day-to-day work in machine learning research.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Luca Nepote · Sophia Antipolis, France</span>
+      <div class="footer-links">
+        <a href="mailto:luca.nepote2000@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=DhGE_lAAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/luca-nepote/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
