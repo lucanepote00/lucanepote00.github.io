@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Code — Luca Nepote</title>
   <meta name="author" content="Luca Nepote">
-  <meta name="description" content="Open-source research code and repositories by Luca Nepote.">
+  <meta name="description" content="Open-source research code by Luca Nepote: Functional KL for trajectory inference evaluation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -60,69 +60,26 @@
       <div class="eyebrow">Open-Source Software</div>
       <h1 class="page-title page-title--sub">Code</h1>
       <p class="page-desc">
-        Selected repositories accompanying my research. You can also explore more work on my
-        <a href="https://github.com/lucanepote00" target="_blank" rel="noopener">GitHub profile</a> and the
-        <a href="https://github.com/eurecom-probai" target="_blank" rel="noopener">EURECOM ProbAI Lab</a> organization.
+        Open-source implementation accompanying my research, hosted with the
+        <a href="https://github.com/eurecom-probai" target="_blank" rel="noopener">EURECOM ProbAI Lab</a>.
       </p>
     </section>
 
-    <div class="code-grid">
-      <a class="code-card" href="https://github.com/eurecom-probai/functional-kl" target="_blank" rel="noopener">
-        <div class="code-card__visual" aria-hidden="true">
-          <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="20" y1="100" x2="260" y2="100" stroke="var(--border)" stroke-width="1.2"/>
-            <line x1="20" y1="20" x2="20" y2="100" stroke="var(--border)" stroke-width="1.2"/>
-            <path d="M28 84 C 78 82, 110 34, 154 44 C 192 52, 218 28, 252 24" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M28 74 C 78 66, 115 48, 156 54 C 196 60, 222 42, 252 38" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
-            <path d="M28 92 C 80 90, 116 62, 156 70 C 196 78, 222 60, 252 54" stroke="var(--highlight)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="28" cy="84" r="3.5" fill="var(--accent)"/>
-            <circle cx="154" cy="44" r="3.5" fill="var(--accent)"/>
-            <circle cx="252" cy="24" r="3.5" fill="var(--accent)"/>
-            <circle cx="28" cy="92" r="3.5" fill="var(--highlight)"/>
-            <circle cx="156" cy="70" r="3.5" fill="var(--highlight)"/>
-            <circle cx="252" cy="54" r="3.5" fill="var(--highlight)"/>
-          </svg>
-        </div>
-        <div class="code-card__body">
-          <h2 class="code-card__title">functional-kl</h2>
-          <p class="code-card__meta">ICML 2026 · Path-Space Relative Entropy</p>
-          <p class="code-card__desc">
-            Official implementation for estimating Kullback–Leibler divergence in function space via functional flow
-            matching, including analytic benchmarks and evaluation suites for biological trajectory inference.
-          </p>
-          <span class="code-card__footer">View on GitHub &rarr;</span>
-        </div>
-      </a>
-
-      <a class="code-card" href="https://github.com/lucanepote00" target="_blank" rel="noopener">
-        <div class="code-card__visual" aria-hidden="true">
-          <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="44" y="24" width="52" height="32" rx="7" stroke="var(--accent)" stroke-width="1.8" fill="var(--accent-soft)"/>
-            <rect x="114" y="24" width="52" height="32" rx="7" stroke="var(--border)" stroke-width="1.5"/>
-            <rect x="184" y="24" width="52" height="32" rx="7" stroke="var(--highlight)" stroke-width="1.8" fill="var(--highlight-soft)"/>
-            <rect x="79" y="68" width="52" height="32" rx="7" stroke="var(--border)" stroke-width="1.5"/>
-            <rect x="149" y="68" width="52" height="32" rx="7" stroke="var(--accent)" stroke-width="1.8" fill="var(--accent-soft)"/>
-            <line x1="96" y1="40" x2="114" y2="40" stroke="var(--border)" stroke-width="1.5"/>
-            <line x1="166" y1="40" x2="184" y2="40" stroke="var(--border)" stroke-width="1.5"/>
-            <line x1="70" y1="56" x2="105" y2="68" stroke="var(--accent)" stroke-opacity="0.6" stroke-width="1.5"/>
-            <line x1="210" y1="56" x2="175" y2="68" stroke="var(--highlight)" stroke-opacity="0.7" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="code-card__body">
-          <h2 class="code-card__title">Personal Repositories</h2>
-          <p class="code-card__meta">GitHub · Generative Modeling &amp; Research Code</p>
-          <p class="code-card__desc">
-            Additional codebases, research prototypes, and experiments spanning generative models, variational
-            inference, and quantum machine learning.
-          </p>
-          <span class="code-card__footer">Browse GitHub &rarr;</span>
-        </div>
-      </a>
-
-      <!-- ============================================================
-           ADD MORE CODE CARDS HERE by copying an <a class="code-card"> block above.
-           ============================================================ -->
-    </div>
+    <a class="code-card code-card--featured" href="https://github.com/eurecom-probai/functional-kl" target="_blank" rel="noopener">
+      <div class="code-card__visual">
+        <img src="../assets/img/petal_msbm_vs_tigon.png" alt="Petal dataset trajectories comparing GT, MSBM, and TIGON">
+      </div>
+      <div class="code-card__body">
+        <h2 class="code-card__title">Functional KL</h2>
+        <p class="code-card__meta">ICML 2026 · Path-Space Relative Entropy</p>
+        <p class="code-card__desc">
+          Official implementation of <em>Relative Entropy Estimation in Function Space: Theory and Applications to
+          Trajectory Inference</em>—providing functional flow matching KL estimators, analytic benchmarks, and
+          trajectory inference evaluation suites.
+        </p>
+        <span class="code-card__footer">View repository on GitHub &rarr;</span>
+      </div>
+    </a>
   </main>
 
   <footer class="site-footer">

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Research — Luca Nepote</title>
   <meta name="author" content="Luca Nepote">
-  <meta name="description" content="Research directions of Luca Nepote: generative models, trajectory inference in function space, variational inference, and AI for science.">
+  <meta name="description" content="Research of Luca Nepote: trajectory inference and generative models in function space for biological applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -57,28 +57,29 @@
 
   <main class="container">
     <section class="page-header">
-      <div class="eyebrow">Research Program</div>
+      <div class="eyebrow">Research Focus</div>
       <h1 class="page-title page-title--sub">Research</h1>
       <p class="page-desc">
-        My research sits at the intersection of <strong>generative modeling</strong>, <strong>probabilistic inference</strong>,
-        and <strong>scientific applications</strong>—with a particular focus on dynamical trajectory inference for biology
-        and principled evaluation in infinite-dimensional function spaces.
+        My PhD research centers on <strong>generative models</strong> and <strong>trajectory inference</strong>
+        for biological processes—developing principled methods to reconstruct and evaluate continuous-time dynamics from
+        snapshot observations.
       </p>
     </section>
 
     <article class="research-area">
-      <span class="research-area__tag">01 · Primary Direction · EURECOM ELLIS Unit (ProbAI Lab)</span>
-      <h2>Generative Models &amp; Trajectory Inference in Function Space</h2>
+      <span class="research-area__tag">EURECOM ELLIS Unit · ProbAI Lab</span>
+      <h2>Trajectory Inference</h2>
       <p>
-        Many scientific and biological processes—such as cellular differentiation measured via snapshot single-cell
-        experiments—evolve continuously over time, yet we only observe marginal distributions at discrete instants.
-        Reconstructing continuous-time trajectories with generative models (flow matching, diffusion models, and
-        Schrödinger bridges) raises fundamental questions about how to model and compare distributions over paths.
+        Many biological and physical systems—such as cellular differentiation measured through single-cell snapshot
+        experiments—evolve continuously over time, while observations only reveal population marginals at discrete
+        time points. Reconstructing continuous-time dynamics with generative models (flow matching, diffusion models,
+        and Schrödinger bridges) requires principled tools both to infer trajectories and to compare path-space
+        distributions rigorously.
       </p>
       <ul>
-        <li>Developing principled, data-driven estimators of relative entropy (KL divergence) between probability laws defined on infinite-dimensional function spaces.</li>
-        <li>Bridging Cameron–Martin theory with functional flow matching to evaluate trajectory inference methods coherently—especially in regimes with sparse or missing temporal snapshots.</li>
-        <li>Designing generative modeling frameworks tailored to biological trajectory inference and AI for science.</li>
+        <li>Developing data-driven estimators of relative entropy (KL divergence) between probability laws defined on infinite-dimensional function spaces.</li>
+        <li>Combining Cameron–Martin conditions with functional flow matching to evaluate trajectory inference methods coherently, especially under sparse or missing temporal snapshots.</li>
+        <li>Advancing generative modeling methods tailored to biological trajectory inference and AI for science.</li>
       </ul>
       <div class="research-area__papers">
         <p class="research-area__papers-label">Selected Work</p>
@@ -91,45 +92,6 @@
           </span>
         </div>
       </div>
-    </article>
-
-    <article class="research-area">
-      <span class="research-area__tag">02 · Quantum Machine Learning · Amadeus IT &amp; EURECOM</span>
-      <h2>Variational Inference for Quantum HyperNetworks</h2>
-      <p>
-        Training resource-efficient Binary Neural Networks (BiNNs) is notoriously challenging due to discrete weights
-        and non-differentiable parameter spaces. During my research internship at Amadeus IT and collaboration with
-        EURECOM, I investigated Quantum HyperNetworks—where Variational Quantum Algorithms generate binary network
-        weights via quantum measurements—through a Bayesian lens.
-      </p>
-      <ul>
-        <li>Established a formal connection between Quantum HyperNetworks and Bayesian variational inference.</li>
-        <li>Derived both an exact Evidence Lower Bound (ELBO) for accessible distributions and an MMD-based surrogate ELBO for implicit measurement distributions.</li>
-        <li>Demonstrated improved trainability, generalization, and a 10% accuracy gain over standard training baselines on Binary Neural Networks.</li>
-      </ul>
-      <div class="research-area__papers">
-        <p class="research-area__papers-label">Selected Work</p>
-        <div class="mini-pub">
-          <span class="mini-pub__title">Variational Inference for Quantum HyperNetworks (IJCNN 2025, Quantum Workshop Oral)</span>
-          <span class="mini-pub__links">
-            <a class="action-btn" href="https://arxiv.org/pdf/2506.05888" target="_blank" rel="noopener">PDF</a>
-            <a class="action-btn" href="https://ieeexplore.ieee.org/document/11228637" target="_blank" rel="noopener">IEEE</a>
-          </span>
-        </div>
-      </div>
-    </article>
-
-    <article class="research-area">
-      <span class="research-area__tag">03 · Earlier Work · INRiM &amp; Polytechnic of Turin</span>
-      <h2>Computational Modeling &amp; ML for Physical Systems</h2>
-      <p>
-        Grounded in my Physics Engineering background, my earlier work at the National Institute of Metrological
-        Research (INRiM) combined physical modeling with machine learning for biomedical metrology applications.
-      </p>
-      <ul>
-        <li>Automated mathematical models for magnetic hyperthermia to simulate pre-clinical behavior across magnetic nanoparticles and trained ML surrogates to generalize to unseen configurations.</li>
-        <li>Developed numerical models for Magnetic Resonance Imaging (MRI) to compute tissue T<sub>2</sub> relaxation parameters (BSc thesis).</li>
-      </ul>
     </article>
   </main>
 

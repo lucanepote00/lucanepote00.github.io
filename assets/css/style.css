@@ -975,6 +975,40 @@ main.container {
   max-width: 280px;
 }
 
+.code-card--featured {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
+
+.code-card--featured .code-card__visual {
+  height: auto;
+  min-height: 240px;
+  background-color: #ffffff;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+  padding: 0.85rem;
+}
+
+.code-card--featured .code-card__visual img {
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.code-card--featured .code-card__body {
+  padding: 1.5rem 1.7rem;
+  justify-content: center;
+}
+
+.code-card--featured .code-card__title {
+  font-size: 1.4rem;
+}
+
 .code-card__body {
   padding: 1.15rem 1.35rem 1.3rem;
   display: flex;
@@ -1193,6 +1227,20 @@ footer.site-footer {
   .code-grid,
   .two-col-grid {
     grid-template-columns: 1fr;
+  }
+
+  .code-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .code-card--featured .code-card__visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 0;
+  }
+
+  .code-card--featured .code-card__visual img {
+    max-width: 300px;
   }
 }
 
